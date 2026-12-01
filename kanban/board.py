@@ -1,8 +1,12 @@
 import json
+import os
 import sqlite3
 
 
 def init_board(path):
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     conn = sqlite3.connect(path)
     conn.executescript(
         """

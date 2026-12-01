@@ -1,7 +1,9 @@
 import argparse
 import json
 import os
+import shutil
 import sqlite3
+import subprocess
 
 from kanban.board import counts, enqueue, init_board, next_case, write_receipt
 from kanban.verify import verify_case
@@ -124,6 +126,35 @@ def render_report(results, out_dir):
     return md_path
 
 
+def smoke():
+    tools = {
+        "fd": "fdfind",
+        "rg": "rg",
+        "jq": "jq",
+        "bat": "batcat",
+        "eza": "eza",
+        "hyperfine": "hyperfine",
+    }
+    versions = {}
+    for name, binary in tools.items():
+        if not shutil.which(binary):
+            versions[name] = "MISSING"
+            continue
+        try:
+            output = subprocess.run(
+                [binary, "--version"],
+                capture_output=True,
+                text=True,
+                timeout=15,
+                check=False,
+            )
+            line = (output.stdout or output.stderr).splitlines()
+            versions[name] = line[0].strip() if line else "EMPTY"
+        except (OSError, subprocess.SubprocessError):
+            versions[name] = "ERROR"
+    return versions
+
+
 def main():
     parser = argparse.ArgumentParser(description="Sequential litigation kanban runner")
     parser.add_argument("--db", default=DEFAULT_DB)
@@ -131,11 +162,22 @@ def main():
     parser.add_argument("--report-dir", default=DEFAULT_REPORTS)
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
 
     cases = load_cases(args.db)
     ids = load_case_ids(args.db)
     result = run(args.board, cases, ids, args.limit)
+
+    if args.smoke:
+        versions = smoke()
+        os.makedirs(args.report_dir, exist_ok=True)
+        with open(
+            os.path.join(args.report_dir, "cli_smoke.json"), "w", encoding="utf-8"
+        ) as handle:
+            json.dump(versions, handle, indent=2, sort_keys=True)
+            handle.write("\n")
+        print("E0 CLI smoke: " + " ".join(k + "=" + v for k, v in sorted(versions.items())))
 
     conn = sqlite3.connect(args.board)
     receipts = conn.execute(
