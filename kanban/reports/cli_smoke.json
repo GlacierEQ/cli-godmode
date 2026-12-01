@@ -1,0 +1,8 @@
+{
+  "bat": "bat 0.25.0",
+  "eza": "eza - A modern, maintained replacement for ls",
+  "fd": "fdfind 10.3.0",
+  "hyperfine": "hyperfine 1.19.0",
+  "jq": "jq-1.8.1",
+  "rg": "ripgrep 15.1.0"
+}

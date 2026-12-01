@@ -1,0 +1,92 @@
+[
+  {
+    "case_id": "CASE_1FDA_23_0000515",
+    "digest": "bb70c316ba2af9a08f516d865d71dde354e01f798607980d063afe99cfc3e4f1",
+    "errors": [],
+    "file_count": 146,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_1FDV_23_0001009",
+    "digest": "e0eab490cbe8c03fcd321ec1a5b7d62a85c951b606607b2014fa8c1425debe5d",
+    "errors": [],
+    "file_count": 488,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_CASINO_PI_24_001",
+    "digest": "4208747e1b346d73e8957da476b1184800f1fdb7b768f539fa26f14e0eb6b33b",
+    "errors": [],
+    "file_count": 103,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_CFAA_1_26_CV_001030",
+    "digest": "53cc28a42d4a953e2bb6d00007b74b1a1d0e5bee6aa390dea6a339539d1d0ca6",
+    "errors": [],
+    "file_count": 104,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_COMMERCIAL_BANKING_FRAUD",
+    "digest": "8a599579509d11429533f8b8fe8c7aace66bc06e5038c322c63b49b0626cba45",
+    "errors": [],
+    "file_count": 91,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_CSEA_VOID_AB_INITIO",
+    "digest": "e8ca30bf2f13605016a3f3fa7f9e32ec404aca9ff8170e6be49c53d17e1fe330",
+    "errors": [],
+    "file_count": 41,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_CWS_CONSTITUTIONAL_TORT",
+    "digest": "7a3fea975da1bd379adbe27d0e832f092e465916fb8e99adcd48255a13307d77",
+    "errors": [],
+    "file_count": 130,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_ERIK_BREISACHER_HPD_ASSAULT",
+    "digest": "ecb240d68678ec445ba53c3d0570d67338443f6fc2126fc7c970d0f6493ed69c",
+    "errors": [],
+    "file_count": 43,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_GREG_RYAN_COLLUSION",
+    "digest": "9d9ad501766afffecf7c2f63e132d00fb75d1d6aeb26a6fb8ec3f7e265b007bb",
+    "errors": [],
+    "file_count": 43,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  }
+]
