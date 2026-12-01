@@ -59,7 +59,7 @@ Rejected: (A) read-only audit only — too narrow for "kanban team"; (C) cross-m
 - [ ] Each receipt carries a SHA-256 inventory digest and zero foreign refs.
 - [ ] A deliberately contaminated fixture fails closed with the offending path named.
 - [ ] A second run with `--resume` does not re-verify already verified cases.
-- [ ] Report row count equals processed case count.
+- [ ] Report row count equals total receipt rows (board-wide cumulative); a fresh single run of N cases yields N rows.
 - [ ] `--smoke` records real versions from `fd`, `rg`, `jq`, `bat`, `eza`, `hyperfine`.
 
 ### Out of scope
