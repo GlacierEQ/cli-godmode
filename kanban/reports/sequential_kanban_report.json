@@ -88,5 +88,215 @@
     "status": "VERIFIED",
     "sub_tracks_declared": 5,
     "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_KAPIOLANI_PEDIATRIC_MEDICAL",
+    "digest": "79215449ca43928807901c16ce87a59ce293e16a4a9c57b4c0f84431c7e838ae",
+    "errors": [],
+    "file_count": 84,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_LAS_VEGAS_CASINO_BATTERY",
+    "digest": "e16014ae709d1007e5bb23c5e99bd8630510a775a18de32a3e73a4a08d9a1536",
+    "errors": [],
+    "file_count": 101,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_MANHEIM_USAA_TRUCK",
+    "digest": "72b0a5861044c73bc75348d00ffadb9bf2b588becc647ac5b933d8108574e0c8",
+    "errors": [],
+    "file_count": 112,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_NAINOA_MARTIN_THEFT",
+    "digest": "8a8938b7b2813b11e2d7e73cb703bd3426ef53d1e79ed61a0a3a389cbd3c6c91",
+    "errors": [],
+    "file_count": 105,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_ODC_BROWER_MISCONDUCT",
+    "digest": "7b67e646fec80fe2aeb59bffbe46889b8e8d5b8a66ff824385943e7cdff61729",
+    "errors": [],
+    "file_count": 116,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_RICO_1_26_CV_001009",
+    "digest": "0d519b64172728a43be275c33c1a0df201d7f8867ace33a46793c39ee03b6ea0",
+    "errors": [],
+    "file_count": 117,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_USPS_MAIL_THEFT",
+    "digest": "6b07c0d138444ff7f3f29ba86e58ce68effe594e67a5d1bfdcad5cb43786bbfc",
+    "errors": [],
+    "file_count": 77,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CASE_YAMATANI_MISCONDUCT",
+    "digest": "1f5b1a4051d1de9364cb37f7b798e59669f572d64d5ff419d90c27517cb1cf6c",
+    "errors": [],
+    "file_count": 42,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CHERRY_ALASKA_AS805_CASE",
+    "digest": "75c259f6e375ec67c8f75fee8c0d642bd5804ae1b5493e3407cf0f2cd8f36ff2",
+    "errors": [],
+    "file_count": 32,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CHERRY_CAMARO_HPD_CASE",
+    "digest": "d29c5a66868b95cdc592a659fa03b62f45272c2c2c4ab2040621f9ba9bacd37e",
+    "errors": [],
+    "file_count": 78,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CHERRY_CHAN_PERSONAL_ARCHIVES",
+    "digest": "f1398e68c08ec0703ddd49fafddb06dfddacef445f9491045788bf1f8282a0fa",
+    "errors": [],
+    "file_count": 36,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CHERRY_LAS_VEGAS_DIVORCE_CASE",
+    "digest": "e21dc5635a0b317323fddd2856c82cbbb4d6bb3eb8d68f561ceac992c2530711",
+    "errors": [],
+    "file_count": 75,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CHERRY_NAVY_FEDERAL_CASE",
+    "digest": "d865b717122b3ab0cce6f3c38d3a5dc434efb1ffb196d6bc35a64abe4d6d8da3",
+    "errors": [],
+    "file_count": 112,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CHERRY_NEX_JBPHH_MASTER_CASE",
+    "digest": "e3173a85409164c994c1c96bd884faaeb73fc6bb80657a93296efc7eb7c820c6",
+    "errors": [],
+    "file_count": 139,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CHERRY_NEX_NAVY_EXCHANGE_FTCA_CASE",
+    "digest": "462c1bcdab8c4326b068427b4b05067ff05e85d7e2a500c7d38cb6fcfdf31707",
+    "errors": [],
+    "file_count": 81,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CHERRY_NV_UNEMPLOYMENT_CASE",
+    "digest": "0e6915ac8185eded521bd910562c132164480e56feb448a4064b9bce7e23993c",
+    "errors": [],
+    "file_count": 77,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "CHERRY_USAA_CASE",
+    "digest": "63e3151e49989e5399a274ead327f8668138cb8913d476e48e26f4317352d044",
+    "errors": [],
+    "file_count": 75,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "DIAMOND_HEAD_EMPLOYMENT_CASE",
+    "digest": "30b06d8c55da11bb9c53b2753fffadf7bc7ac9b99cd2e94cf0b7c9b7d87ed469",
+    "errors": [],
+    "file_count": 963,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "DIAMOND_HEAD_EMPLOYMENT_CASE__CHERRY",
+    "digest": "d113a018a03647b85188896bd607aa05a4bc79d81d569bd1a9fbaf76643d22ea",
+    "errors": [],
+    "file_count": 31,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "NEXCOM_CVB_APEX_FORTRESS",
+    "digest": "5186bffbe75ac6903e24a0d92c1cc2a6d06b4737a06e9f50f550ed4e41ffe504",
+    "errors": [],
+    "file_count": 199,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
+  },
+  {
+    "case_id": "QUEENS_MEDICAL_CENTER_CASE",
+    "digest": "68364f61a870aa852fc708d53c75722c23c4e83b106292f3da6617f3da2e63cf",
+    "errors": [],
+    "file_count": 140,
+    "foreign_refs": [],
+    "status": "VERIFIED",
+    "sub_tracks_declared": 5,
+    "sub_tracks_found": 5
   }
 ]

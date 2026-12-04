@@ -5,7 +5,7 @@ import shutil
 import sqlite3
 import subprocess
 
-from kanban.board import counts, enqueue, init_board, next_case, write_receipt
+from kanban.board import enqueue, init_board, next_case, write_receipt
 from kanban.verify import verify_case
 
 DEFAULT_DB = "/root/workspace/data/elite_legal_cases_mesh.sqlite3"
@@ -41,6 +41,17 @@ def load_cases(db_path):
     return cases
 
 
+def load_sub_tracks(db_path, case_id):
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    rows = conn.execute(
+        "SELECT write_scope_dir FROM sub_tracks WHERE parent_case_id = ?",
+        (case_id,),
+    ).fetchall()
+    conn.close()
+    return [row["write_scope_dir"] for row in rows if row["write_scope_dir"]]
+
+
 def load_case_ids(db_path):
     conn = sqlite3.connect(db_path)
     rows = conn.execute("SELECT mesh_key, case_id FROM cases").fetchall()
@@ -53,7 +64,22 @@ def load_case_ids(db_path):
     return sorted(ids)
 
 
-def run(board_path, cases, all_case_ids, limit=None):
+def _mark_digest_collisions(conn, results):
+    groups = {}
+    for item in results:
+        if item["status"] == "VERIFIED":
+            groups.setdefault(item["digest"], []).append(item["case_id"])
+    for digest, members in groups.items():
+        if len(members) <= 1:
+            continue
+        for item in results:
+            if item["case_id"] in members:
+                item["status"] = "FAILED"
+                item["errors"] = ["digest_collision:" + digest]
+                write_receipt(conn, item["case_id"], "FAILED", dict(item))
+
+
+def run(board_path, cases, all_case_ids, db_path=None, limit=None):
     init_board(board_path)
     conn = sqlite3.connect(board_path)
     enqueue(conn, cases)
@@ -68,29 +94,14 @@ def run(board_path, cases, all_case_ids, limit=None):
             (c.get("sub_track_count", 0) for c in cases if c["case_id"] == case["case_id"]),
             0,
         )
+        sub_track_dirs = load_sub_tracks(db_path, case["case_id"]) if db_path is not None else None
         evidence = verify_case(
-            case["case_id"], case["case_dir"], all_case_ids, declared
+            case["case_id"], case["case_dir"], all_case_ids, declared, sub_track_dirs
         )
         write_receipt(conn, case["case_id"], evidence["status"], evidence)
         results.append(evidence)
 
-    groups = {}
-    for item in results:
-        if item["status"] == "VERIFIED":
-            groups.setdefault(item["digest"], []).append(item["case_id"])
-    for digest, members in groups.items():
-        if len(members) > 1:
-            for case_id in members:
-                evidence = dict(
-                    next(item for item in results if item["case_id"] == case_id)
-                )
-                evidence["status"] = "FAILED"
-                evidence["errors"] = ["digest_collision:" + digest]
-                write_receipt(conn, case_id, "FAILED", evidence)
-                for item in results:
-                    if item["case_id"] == case_id:
-                        item.update(evidence)
-
+    _mark_digest_collisions(conn, results)
     conn.close()
     return {
         "processed": sum(1 for r in results if r["status"] == "VERIFIED"),
@@ -167,7 +178,7 @@ def main():
 
     cases = load_cases(args.db)
     ids = load_case_ids(args.db)
-    result = run(args.board, cases, ids, args.limit)
+    result = run(args.board, cases, ids, args.db, args.limit)
 
     if args.smoke:
         versions = smoke()

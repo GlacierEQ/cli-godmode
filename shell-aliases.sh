@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 alias bat='batcat'
 alias fd='fdfind'
 alias ll='eza --long --all --git'

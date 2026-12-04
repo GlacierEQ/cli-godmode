@@ -1,5 +1,4 @@
 import os
-import re
 import tempfile
 import unittest
 
@@ -53,6 +52,38 @@ class VerifyTest(unittest.TestCase):
         result = verify_case("CASE_GOOD", root, ["CASE_GOOD"], 0)
         self.assertEqual(result["status"], "FAILED")
         self.assertTrue(any("empty_inventory" in e for e in result["errors"]))
+
+    def test_sub_track_dirs_all_exist_is_verified(self):
+        root = self.make_case("CASE_GOOD", ["index.md"], ["SubTrack_A"])
+        track_dirs = [
+            os.path.join(root, "SubTrack_A"),
+            os.path.join(root, "SubTrack_B"),
+        ]
+        os.makedirs(track_dirs[1], exist_ok=True)
+        result = verify_case(
+            "CASE_GOOD", root, ["CASE_GOOD"], 2, sub_track_dirs=track_dirs
+        )
+        self.assertEqual(result["status"], "VERIFIED")
+        self.assertEqual(result["sub_tracks_found"], 2)
+
+    def test_sub_track_dirs_missing_fails_closed(self):
+        root = self.make_case("CASE_GOOD", ["index.md"], ["SubTrack_A"])
+        track_dirs = [
+            os.path.join(root, "SubTrack_A"),
+            os.path.join(root, "SubTrack_Missing"),
+        ]
+        result = verify_case(
+            "CASE_GOOD", root, ["CASE_GOOD"], 2, sub_track_dirs=track_dirs
+        )
+        self.assertEqual(result["status"], "FAILED")
+        self.assertEqual(result["sub_tracks_found"], 1)
+        self.assertTrue(any("sub_track_mismatch" in e for e in result["errors"]))
+
+    def test_sub_track_dirs_none_falls_back_to_directory_count(self):
+        root = self.make_case("CASE_GOOD", ["index.md"], ["SubTrack_A", "SubTrack_B"])
+        result = verify_case("CASE_GOOD", root, ["CASE_GOOD"], 2)
+        self.assertEqual(result["status"], "VERIFIED")
+        self.assertEqual(result["sub_tracks_found"], 2)
 
 
 if __name__ == "__main__":

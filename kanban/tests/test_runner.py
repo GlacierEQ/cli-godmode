@@ -3,7 +3,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from kanban.runner import load_cases, render_report, run
+from kanban.runner import load_cases, load_sub_tracks, render_report, run
 
 
 class RunnerTest(unittest.TestCase):
@@ -17,6 +17,7 @@ class RunnerTest(unittest.TestCase):
             """
             CREATE TABLE portfolios(portfolio_id TEXT, root_path TEXT);
             CREATE TABLE cases(mesh_key TEXT, case_id TEXT, portfolio_id TEXT, case_dir TEXT, sub_tracks_count INTEGER);
+            CREATE TABLE sub_tracks(track_id TEXT, parent_case_id TEXT, track_code TEXT, title TEXT, statutory_anchor TEXT, status TEXT, write_scope_dir TEXT);
             INSERT INTO portfolios VALUES ('p', '"""
             + self.dir.name.replace("'", "''")
             + """');
@@ -73,6 +74,26 @@ class RunnerTest(unittest.TestCase):
             body = handle.read()
         self.assertIn("CASE_A", body)
         self.assertEqual(result["processed"], 1)
+
+    def test_load_sub_tracks_returns_write_scope_dirs(self):
+        root = os.path.join(self.dir.name, "CASE_X")
+        os.makedirs(root, exist_ok=True)
+        self.conn.execute(
+            "INSERT INTO cases VALUES (?, ?, 'p', ?, 2)", ("CASE_X", "CASE_X", "CASE_X")
+        )
+        self.conn.execute(
+            "INSERT INTO sub_tracks VALUES (?, ?, 'SubTrack_A', 't', 's', 'EXECUTION_READY', ?)",
+            ("CASE_X::SubTrack_A", "CASE_X", os.path.join(root, "SubTrack_A")),
+        )
+        self.conn.execute(
+            "INSERT INTO sub_tracks VALUES (?, ?, 'SubTrack_B', 't', 's', 'EXECUTION_READY', ?)",
+            ("CASE_X::SubTrack_B", "CASE_X", os.path.join(root, "SubTrack_B")),
+        )
+        self.conn.commit()
+        dirs = load_sub_tracks(self.db, "CASE_X")
+        self.assertEqual(len(dirs), 2)
+        self.assertIn(os.path.join(root, "SubTrack_A"), dirs)
+        self.assertIn(os.path.join(root, "SubTrack_B"), dirs)
 
 
 if __name__ == "__main__":

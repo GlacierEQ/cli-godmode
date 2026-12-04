@@ -2,20 +2,25 @@ import hashlib
 import os
 
 
-def verify_case(case_id, case_dir, all_case_ids, sub_track_count):
-    errors = []
+def _collect_inventory(case_dir):
     names = []
     sub_tracks_found = 0
+    for root, dirs, files in os.walk(case_dir):
+        dirs[:] = sorted(d for d in dirs if d != ".git")
+        sub_tracks_found += sum(1 for d in dirs if d.startswith("SubTrack_"))
+        for name in files:
+            names.append(os.path.relpath(os.path.join(root, name), case_dir))
+    names.sort()
+    return names, sub_tracks_found
 
+
+def verify_case(case_id, case_dir, all_case_ids, sub_track_count, sub_track_dirs=None):
+    errors = []
     if not os.path.isdir(case_dir):
+        names, sub_tracks_found = [], 0
         errors.append("missing_dir:" + case_dir)
     else:
-        for root, dirs, files in os.walk(case_dir):
-            dirs[:] = sorted(d for d in dirs if d != ".git")
-            sub_tracks_found += sum(1 for d in dirs if d.startswith("SubTrack_"))
-            for name in files:
-                names.append(os.path.relpath(os.path.join(root, name), case_dir))
-        names.sort()
+        names, sub_tracks_found = _collect_inventory(case_dir)
 
     if not names:
         errors.append("empty_inventory")
@@ -29,6 +34,9 @@ def verify_case(case_id, case_dir, all_case_ids, sub_track_count):
     ]
     if foreign_refs:
         errors.append("foreign_refs:" + str(len(foreign_refs)))
+
+    if sub_track_dirs is not None:
+        sub_tracks_found = sum(1 for track_dir in sub_track_dirs if os.path.isdir(track_dir))
     if sub_tracks_found != sub_track_count:
         errors.append(
             "sub_track_mismatch:declared="
