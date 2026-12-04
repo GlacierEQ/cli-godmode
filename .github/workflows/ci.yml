@@ -23,6 +23,11 @@ jobs:
       - name: Sync dependencies
         run: uv sync --locked
 
+      - name: Install CLI surface packages for smoke tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fd-find ripgrep jq bat eza hyperfine
+
       - name: Shell checks
         run: |
           bash -n install.sh verify.sh shell-aliases.sh
