@@ -97,6 +97,17 @@ agy_has_godmode() {
 }
 
 claude_has_godmode() {
+  python3 - "$HOME/.claude/plugins/installed_plugins.json" <<'PY' 2>/dev/null && return 0
+import json, os, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as handle:
+        data = json.load(handle)
+    entries = data.get("plugins", {}).get("godmode@godmode", [])
+    ok = any(isinstance(e, dict) and e.get("installPath") and os.path.isdir(e["installPath"]) for e in entries)
+    raise SystemExit(0 if ok else 1)
+except Exception:
+    raise SystemExit(1)
+PY
   timeout 25 claude plugin list 2>/dev/null | grep -qi godmode
 }
 
@@ -167,23 +178,32 @@ PY
 }
 
 install_shared_skill() {
-  local source_dir="$ROOT_DIR/skills/godmode-unified"
-  local target_dir="$HOME/.agents/skills/godmode-unified"
-  if [[ ! -d "$source_dir" ]]; then
-    log "SHARED-SKILL: source missing at $source_dir"
+  local source_dir
+  local skill_name
+  local target_dir
+  local linked=0
+  run mkdir -p -- "$HOME/.agents/skills"
+  for source_dir in "$ROOT_DIR"/skills/*; do
+    [[ -d "$source_dir" ]] || continue
+    skill_name="$(basename -- "$source_dir")"
+    target_dir="$HOME/.agents/skills/$skill_name"
+    if [[ -L "$target_dir" && "$(readlink -f -- "$target_dir")" == "$(readlink -f -- "$source_dir")" ]]; then
+      log "SHARED-SKILL[$skill_name]: already linked"
+      linked=$((linked + 1))
+      continue
+    fi
+    if [[ -L "$target_dir" || -e "$target_dir" ]]; then
+      log "SHARED-SKILL[$skill_name]: replacing existing entry at $target_dir"
+      run rm -rf -- "$target_dir"
+    fi
+    run ln -s -- "$source_dir" "$target_dir"
+    log "SHARED-SKILL[$skill_name]: $target_dir -> $source_dir"
+    linked=$((linked + 1))
+  done
+  if (( linked == 0 )); then
+    log "SHARED-SKILL: no skills found under $ROOT_DIR/skills"
     return 1
   fi
-  if [[ -L "$target_dir" || -e "$target_dir" ]]; then
-    if [[ -L "$target_dir" && "$(readlink -f -- "$target_dir")" == "$(readlink -f -- "$source_dir")" ]]; then
-      log "SHARED-SKILL: already linked"
-      return 0
-    fi
-    log "SHARED-SKILL: replacing existing entry at $target_dir"
-    run rm -rf -- "$target_dir"
-  fi
-  run mkdir -p -- "$HOME/.agents/skills"
-  run ln -s -- "$source_dir" "$target_dir"
-  log "SHARED-SKILL: $target_dir -> $source_dir"
 }
 
 install_aliases() {

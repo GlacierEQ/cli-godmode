@@ -45,19 +45,23 @@ for binary in eza zoxide atuin lazygit hyperfine duf gping jq fdfind rg fzf; do
   check_binary "$binary"
 done
 
-skill_link="$HOME/.agents/skills/godmode-unified"
-if [[ -L "$skill_link" && -e "$skill_link" ]]; then
-  pass "shared skill linked: $(readlink -f -- "$skill_link")"
-else
-  fail "shared skill missing or broken symlink: $skill_link"
-fi
+for source_dir in "$ROOT_DIR"/skills/*; do
+  [[ -d "$source_dir" ]] || continue
+  skill_name="$(basename -- "$source_dir")"
+  skill_link="$HOME/.agents/skills/$skill_name"
+  if [[ -L "$skill_link" && -e "$skill_link" ]]; then
+    pass "shared skill linked [$skill_name]: $(readlink -f -- "$skill_link")"
+  else
+    fail "shared skill missing or broken symlink [$skill_name]: $skill_link"
+  fi
 
-skill_file="$skill_link/SKILL.md"
-if [[ -f "$skill_file" ]]; then
-  pass "shared skill readable: $skill_file"
-else
-  fail "shared skill SKILL.md unreadable: $skill_file"
-fi
+  skill_file="$skill_link/SKILL.md"
+  if [[ -f "$skill_file" ]]; then
+    pass "shared skill readable [$skill_name]: $skill_file"
+  else
+    fail "shared skill SKILL.md unreadable [$skill_name]: $skill_file"
+  fi
+done
 
 codex_state="$(python3 - "$HOME/.codex/config.toml" <<'PY'
 import sys
@@ -82,7 +86,19 @@ else
   fail "agy plugin: godmode not listed"
 fi
 
-if timeout 25 claude plugin list 2>/dev/null | grep -qi godmode; then
+if python3 - "$HOME/.claude/plugins/installed_plugins.json" <<'PY' 2>/dev/null; then
+import json, os, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as handle:
+        data = json.load(handle)
+    entries = data.get("plugins", {}).get("godmode@godmode", [])
+    ok = any(isinstance(e, dict) and e.get("installPath") and os.path.isdir(e["installPath"]) for e in entries)
+    raise SystemExit(0 if ok else 1)
+except Exception:
+    raise SystemExit(1)
+PY
+  pass "claude plugin: godmode@godmode installed in registry"
+elif timeout 25 claude plugin list 2>/dev/null | grep -qi godmode; then
   pass "claude plugin: godmode listed"
 else
   fail "claude plugin: godmode not listed"
